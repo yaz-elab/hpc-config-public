@@ -52,8 +52,8 @@ slurm_timer() {
 }
 export PS1='$(slurm_timer)[${debian_chroot:+($debian_chroot)}\[\033[1;37m\]\u@\h\[\033[00m\] \[\033[1;90m\]\w\[\033[00m\]]\$ '
 
-# Useful aliases (res, resw, probes, probesw: functions in hpc-config profile.d/commands.sh, for all users)
-alias intakes='./tools/plotIntakes'
+# Shortcuts (res, probes, prog, sq and their ...w versions, sgraphics, sinteractive) are in
+# hpc-config profile.d/ (aliases.sh, commands.sh), loaded at login for all users
 
 EOF
 fi
