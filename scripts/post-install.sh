@@ -50,7 +50,8 @@ slurm_timer() {
         printf "(%dm) " "$t"
     fi
 }
-export PS1='$(slurm_timer)[${debian_chroot:+($debian_chroot)}\[\033[1;37m\]\u@\h\[\033[00m\] \[\033[1;90m\]\w\[\033[00m\]]\$ '
+declare -F __fsx_tag >/dev/null || __fsx_tag() { :; }   # /fsx tag (hpc-config profile.d/commands.sh)
+export PS1='$(slurm_timer)[${debian_chroot:+($debian_chroot)}\[\033[1;37m\]\u@\h\[\033[00m\] \[\033[1;90m\]\w\[\033[00m\]]$(__fsx_tag)\$ '
 
 # Shortcuts (res, probes, prog, sq and their ...w versions, sgraphics, sinteractive) are in
 # hpc-config profile.d/ (aliases.sh, commands.sh), loaded at login for all users
